@@ -1,13 +1,13 @@
 from mcp.server.fastmcp import FastMCP
 from langchain_chroma import Chroma
-from vector import embeddings
+from vector import embeddings, CHROMA_DIR
 
 mcp = FastMCP("Document Tools")
 
 vectore_store = Chroma(
     embedding_function = embeddings,
     collection_name = "my_collections",
-    persist_directory = "./chromaDB"
+    persist_directory = CHROMA_DIR
 )
 
 @mcp.tool()

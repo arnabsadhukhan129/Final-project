@@ -1,6 +1,6 @@
 import asyncio
 from graph_flow import graph
-from vector import create_vector_store
+from vector import create_vector_store, DOCUMENT_DIR
 from cache import get_cache,set_cache,clear_cache
 from agents import initialize_agent
 import streamlit as st
@@ -32,10 +32,10 @@ with st.container(border=True):
     if upload_btn:
         if uploaded_files:
             with st.spinner("Uploading and indexing documents..."):
-                os.makedirs("./documents", exist_ok=True)
+                os.makedirs(DOCUMENT_DIR, exist_ok=True)
                 for file in uploaded_files:
                     file_path = os.path.join(
-                        "./documents",
+                        DOCUMENT_DIR,
                         os.path.basename(file.name)
                     )
                     with open(file_path, "wb") as f:

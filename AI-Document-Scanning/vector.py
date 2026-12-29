@@ -6,6 +6,10 @@ from document_reader import *
 import os
 import hashlib
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DOCUMENT_DIR = os.path.join(BASE_DIR, "documents")
+CHROMA_DIR = os.path.join(BASE_DIR, "chromaDB")
+
 load_dotenv()
 embeddings = OpenAIEmbeddings(
     api_key = os.getenv("OPENAI_API_KEY"),
@@ -18,17 +22,17 @@ def create_vector_store(force_file=None):
     vector_store = Chroma(
         embedding_function = embeddings,
         collection_name = "my_collections",
-        persist_directory = "./chromaDB"
+        persist_directory = CHROMA_DIR
     )
     chunk = RecursiveCharacterTextSplitter(
         chunk_size = 500,
         chunk_overlap = 50
     )
    
-    for file in os.listdir("./documents"):
+    for file in os.listdir(DOCUMENT_DIR):
         documents = []
         metadatas = []
-        file_path = os.path.join("./documents",file)
+        file_path = os.path.join(DOCUMENT_DIR,file)
         extension = os.path.splitext(file)[1].lower()
 
         if not os.path.isfile(file_path):

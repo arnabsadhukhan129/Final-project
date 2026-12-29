@@ -11,6 +11,7 @@ import time
 import os
 import sys
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 load_dotenv()
 llm = ChatOpenAI(
@@ -22,7 +23,8 @@ llm = ChatOpenAI(
 
 server = StdioServerParameters(
     command = sys.executable,
-    args = ["tools.py"]
+    args = [os.path.join(BASE_DIR, "tools.py")],
+    env = os.environ.copy()
 )
 
 history = []
